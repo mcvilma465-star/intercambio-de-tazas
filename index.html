@@ -170,12 +170,13 @@ $('go').addEventListener('click',()=>{
 
 $('hide').addEventListener('click',()=>{$('result').classList.remove('on');$('who').textContent='';$('start').style.display='';$('pin').value='';pick(null)});
 
-// personal link: #mari-abc1234 ; or remembered on this phone
-let pre=null;
-const m=location.hash.slice(1).toLowerCase().match(/^([a-z]+)-([a-z0-9]{7})$/);
-if(m){const n=NAMES.find(x=>x.toLowerCase()===m[1]);if(n)pre={n,c:m[2]}}
-if(!pre){try{pre=JSON.parse(localStorage.getItem('tazas-yo'))}catch(e){}}
-if(pre&&NAMES.includes(pre.n)){$('pin').value=pre.c||'';pick(pre.n)}
+// personal link: #abc1234 (only the code; the name is found from it) ; old #mari-abc1234 still works ; or remembered on this phone
+const h=location.hash.slice(1).toLowerCase();
+const m=h.match(/^(?:([a-z]+)-)?([a-z0-9]{7})$/);
+function preload(pre){if(pre&&NAMES.includes(pre.n)){$('pin').value=pre.c||'';pick(pre.n)}}
+if(m){$('pin').value=m[2];check();
+ setTimeout(()=>{const n=NAMES.find(x=>open(x,m[2]));if(n)preload({n,c:m[2]})},50)}
+else{try{preload(JSON.parse(localStorage.getItem('tazas-yo')))}catch(e){}}
 }
 </script>
 </body>
